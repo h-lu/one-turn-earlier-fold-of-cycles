@@ -1,0 +1,231 @@
+\section{Interval verification of the peak maps}\label{app:checks}
+
+We give a computer-assisted proof of the bounds in
+Sections~\ref{sec:peaks} and \ref{sec:rates}. The integration
+variable is the piecewise linear angle $\theta$. Thus all event
+locations except the initial angle are fixed integers.
+The parameter intervals in the calculation are closed, and every
+integration step encloses solutions for the entire input box.
+
+\subsection{Domains and quantities to propagate}
+On each side of the polygon we use $N$ equal cells. For the first
+side of the moving calculation only, shorten the first cell to
+$[\theta_0,1/N]$. We use $N=96$ except for the calculation after
+exit, where $N=64$.
+
+For the frozen calculations we enclose $c$ by starting at
+$I=[.99,1]$ and repeating six times
+\[
+        I\longleftarrow I\cap
+        \left(m+\frac{10b-H(m)}{H'(I)}\right),
+                     \qquad m=\operatorname{mid} I.
+\]
+The mean value theorem and the existence established in
+Section~\ref{sec:peaks} justify every intersection. For
+\eqref{eq:peakderivs} we divide $[1.285,1.296]$ into 110 equal
+voltage intervals. For each use the full box \eqref{eq:loadbox},
+the initial enclosure $(X-c,c)$ and the equations
+\eqref{eq:scaledode}. We propagate $\mathcal R$,
+$\mathcal R_r,\mathcal R_c,\mathcal R_{rr}/2$ and use
+\eqref{eq:pm}. For \eqref{eq:peakfold} use $X=X_*$ and three
+load inputs $b^-,b^+,[b^-,b^+]$.
+
+For \eqref{eq:resthr} take initial radii of width $.001$ on
+$[0,.03]$ and $[.03,.28]$ and width $.0002$ on $[.28,.29]$.
+We use the extended equations also on boxes containing zero.
+In the first range we bound $\mathcal R_r$. In the other two
+ranges, for center $(r_m,c_m)$ of the input box, we enclose
+$\mathcal R-r$ by the mean value formula
+\[
+ \mathcal R(r_m,c_m)-r_m+
+      (\mathcal R_r-1)(r-r_m)+\mathcal R_c(c-c_m),
+\]
+with interval derivatives over the box. Thus we subtract the
+identity before bounding the contribution of the input radius.
+
+For the moving calculation the single parameter interval
+$E\in[9.5,10.2]$ suffices. We follow $(r,w)$ from $\theta_0$ to $52$
+with its derivative in $E$. The calculation includes
+$\eps=10^{-6}E$ in both \eqref{eq:speed} and \eqref{eq:wode}.
+The rate derivative starts at zero. We record $X_n=.8+r(4n)$,
+$w_n=w(4n)$ and the derivatives at peaks~12 and~13.
+For $J^0$ we subtract the central values of $w$ at these two
+peaks, then use the enclosure of $(w_{13}^0)'-w_{12}'$ times
+the deviation from the central rate. For the anchor and the
+narrower peak and load comparisons we repeat the integration
+at the seven exact rates
+\[
+        9.5,\quad9.6666,\quad9.6667,\quad9.8,\quad
+                     9.9871,\quad9.9872,\quad10.2 .
+\]
+
+\subsection{Enclosing an angular step}
+Let $\ell$ be the length of a cell and $\sigma\in[0,1]$ its
+affine coordinate. Write $y=(r,c)$ in the frozen calculation,
+$y=(r,w)$ in the moving one. When computing the step map
+$\Phi$ we adjoin the first derivatives with respect to its two
+local inputs. For a frozen step adjoin also half the second
+derivative in the input radius. For a moving step adjoin instead
+the derivative in $E$ at fixed local inputs. The initial
+derivative in $y$ is the identity and the extra coefficient is
+zero. Let $Y$ denote this augmented state and $\mathcal F$ its
+right hand side in $\sigma$, including the factor $\ell$.
+
+To enclose the solution and all these derivatives through the
+cell we test a box $Z$ for
+\begin{equation}\label{eq:picard}
+ Y_{\rm in}+[0,1]\mathcal F([0,1],Z)
+                         \subset\operatorname{int}Z .
+\end{equation}
+All denominators must be positive on $Z$, and so must $r$ for
+moving arcs. Begin with the input box as trial. After an
+unsuccessful test, enlarge each component of the left side at both
+ends by one quarter of its width rounded down to the grid, plus
+256 grid units. Use this as the next trial. Each test succeeds
+within 18 trials. By integration up to a possible first contact
+with the boundary, \eqref{eq:picard} bounds the solution on the
+entire cell. Positivity of the denominators gives smoothness there.
+
+For the resulting enclosure we use a Taylor polynomial of degree
+12 at $\sigma=0$ and an interval remainder of order 13. In the
+notation $[p]_k=p^{(k)}/k!$, if $y_\sigma=N_1/D_1$ for one
+component, compute
+\begin{equation}\label{eq:taylor}
+ [y]_{k+1}=
+ \frac{[N_1]_k-\sum_{i=1}^k[D_1]_i(k-i+1)[y]_{k-i+1}}
+ {(k+1)[D_1]_0}.
+\end{equation}
+Products use convolution. For example, for $r$ in the moving
+system we have $N_1=\ell r(d'W+a'C)$ and $D_1=\Delta$.
+For the time integral use $N_1=\ell r$ in that system and
+$N_1=\ell$ with $D_1=\bar\Delta$ for frozen arcs.
+The section functions $a,d$ are affine within a cell.
+Differentiation of the same recurrences gives the local
+derivatives. In particular if a slot records half a second
+derivative then the product in this slot is
+$u_{rr}v/2+u_r v_r+uv_{rr}/2$. For division we solve the
+product identity for the quotient coefficients.
+
+To bound the remainder we evaluate \eqref{eq:taylor} through
+$k=12$ again, now with the constant term in $Z$ and the angle
+anywhere in the cell. The slopes of $a,d$ are unchanged.
+Taylor's theorem places the pointwise error at $\sigma=1$
+in the resulting interval for the coefficient of order 13,
+component by component, including the local derivatives.
+
+\subsection{Propagation over many cells}
+We keep separate enclosures for the trajectory at the center of
+the original input box and for its derivatives over the full box.
+For example, let $(p,q,k)$ denote the first derivatives of the
+current frozen radius in the initial $(r,c)$ and half its second
+derivative in $r$. For a local scalar radius map $\phi$ use
+\[
+ (p,q,k)\longleftarrow
+  \left(\phi_r p,\ \phi_r q+\phi_c,\
+                      \phi_r k+\tfrac12\phi_{rr}p^2\right).
+\]
+For moving cells the derivative vector $p$ in $E$ is updated by
+$p\leftarrow\Phi_y p+\Phi_E$. At each step we bound the new
+central state from its old enclosure $Z_m$ with midpoint $m$ by
+\[
+                   \Phi(m)+\Phi_y(Z_m-m).
+\]
+Here the derivative is enclosed on the full local input box,
+and $\Phi(m)$ includes its Taylor remainder. Finally the
+mean value theorem with the updated global derivatives encloses
+the full output from the new central state and the deviations of
+the \emph{original} inputs. The full local box always includes
+the central enclosure. The initial rounding intervals for the
+release and $\theta_0$ are retained even at the central rate.
+
+\subsection{The effect of a bounded change of feedback}\label{app:feedback}
+The Taylor integration of the moving system uses $R=0$.
+For \eqref{eq:hrerr} we need a bound independent of derivatives
+of $R$. In the last turn let $F_i(\sigma,y,\rho)$ denote the two
+components of the moving field in $\sigma$ with $g$ replaced by
+$g+\rho$ in both equations, $y=(r,w)$ and $|\rho|\le M=3\cdot10^{-4}$.
+Regard $\rho$ as an independent scalar when differentiating $F_i$.
+
+Start at $\theta=48$ with error bounds $e_1=e_2=0$. Enlarge the
+unperturbed tube on a cell by radii
+$z_1=2e_1+10^{-9}$ and $z_2=2e_2+3\cdot10^{-5}$.
+On the enlarged tube and the full input interval set
+\[
+ L_{ij}=\sup|\partial_{y_j}F_i|,\qquad
+ a_i=\sup\partial_{y_i}F_i,\qquad m_i=\sup|\partial_\rho F_i|,
+\]
+using interval upper bounds. On every cell the calculation verifies
+\begin{equation}\label{eq:comp}
+       h_i=e_i+\sum_j L_{ij}z_j+m_iM<z_i,\qquad a_i<1 .
+\end{equation}
+Indeed $h_i$ bounds the absolute error as long as the path
+stays in the enlarged tube, by integrating the difference of the
+fields. Thus a first contact is impossible and the error stays
+within $h_i$. These tubes also give \eqref{eq:hranglebound}
+for the modified trajectories.
+
+For a sharper estimate at the end of the cell, put
+$k_i=\sum_{j\ne i}L_{ij}h_j+m_iM$. The upper right derivative
+of the absolute error in component $i$ is at most $a_i$ times
+that error plus $k_i$. This follows from the mean value formula,
+retaining the sign of the diagonal term. Hence at $\sigma=1$
+we can use
+\[
+ e_i^{\rm new}=\frac{e_i}{1-a_i}+
+                         \frac{k_i}{1-\max(0,a_i)} .
+\]
+Indeed $\exp(a_i)\le(1-a_i)^{-1}$, and
+$\int_0^1\exp(a_i t)\,\dd t\le(1-\max(0,a_i))^{-1}$.
+Over the 384 cells we obtain $z_1<4.3\cdot10^{-6}$ and $z_2<.0053$.
+The final errors satisfy $e_1<1.2\cdot10^{-6}$ and $e_2<.0027$.
+At $\theta=52$ the voltage error equals the radius error, proving
+\eqref{eq:hrerr}.
+
+\subsection{Bounds used in the figures}
+In Figure~\ref{fig:peaks}(a) we integrate the bounds for $q_{12}'$
+in \eqref{eq:hrin} from the value interval at $E=9.9871$ in
+\eqref{eq:hrgatevalues}. For panel (b) we use
+\eqref{eq:envelopes} with \eqref{eq:hrBV} and
+$.03884<J^0<.03890$. The brackets in \eqref{eq:hrbrackets}
+are narrower than the line thickness and are marked at their
+midpoints.
+
+For Figure~\ref{fig:contrast} we use the closed interval
+$9.9871\le E\le9.9872$. Each of the 384 angular cells in panel (a)
+shows the entire enclosure of $10^6(b-b_F)$ from
+\eqref{eq:picard} and \eqref{eq:foldhr}, of width less than $.043$.
+In panel (b) we use the two resulting endpoint load intervals
+separately. For $x=j/5000$, $-8\le j\le15$, the interval for
+$F(x,b_n)$ has width below $2\cdot10^{-9}$ for $n=12,13$.
+In particular the four signs of $F(x,b_{12})$ at
+$j=-4,-3,9,10$ are $+,-,-,+$. This proves the zero brackets by
+strict convexity. We join the midpoints of consecutive enclosures
+linearly. By \eqref{eq:peakderivs} the error in $F$, including
+interpolation, is less than
+\[
+               10^{-9}+7.2(.0002)^2/8=3.7\cdot10^{-8}.
+\]
+
+
+\subsection{Arithmetic and reproduction}
+The grid spacing is $2^{-54}$. Each endpoint is a signed integer
+times this spacing. Addition and subtraction are exact. Products
+and ratios use signed 128-bit intermediates followed by integer
+floor and ceiling. Decimal data enter as ratios of integers and
+all reported endpoints are rounded outwards. A failed inclusion,
+a nonpositive denominator or an out-of-range endpoint stops the
+calculation.
+
+The sources \file{enclose.cpp} and \file{contrast.cpp} in
+\file{reproduction} evaluate the enclosures. The command \file{make check} recomputes them
+and checks the inequalities with rational endpoints. A second
+calculation, \file{make refine}, uses spacing $2^{-56}$,
+degree 14 with remainder of order 15, twice the number of
+intervals in voltage and initial radius, and respectively 128 and
+96 cells per side for the main and post-exit calculations. Both
+calculations give the bounds used in the proof. An independent
+check in physical time encloses the first thirteen maxima at the
+seven individual rates and the two frozen displacements at
+$(x_*,b^\pm)$. We also check the derivatives in \eqref{eq:pm}
+in physical time at three frozen inputs. Only the angular
+calculation is used for estimates over the full parameter intervals.

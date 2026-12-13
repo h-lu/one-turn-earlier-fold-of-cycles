@@ -1,0 +1,141 @@
+\section{Introduction}\label{sec:intro}
+
+When a slowly varying parameter carries a system through a fold
+of periodic orbits, the trajectory may keep oscillating after the
+cycles disappear \cite{Jelbart,Kirillov}. A voltage peak during
+this passage need not tell us whether the oscillation can sustain
+itself. Suppose we copy the state at that peak and hold the slow
+variables fixed. Will the copy settle onto a periodic orbit or
+leave the neighborhood of the fold?
+
+We study a rule that specifies when to make the copy. At successive
+crossings of a section transverse to the oscillation, we test an
+inequality and take the first crossing that satisfies it. The original
+trajectory continues with its slow variables active. Even when each
+crossing varies smoothly with the drift rate, the first qualifying
+crossing can change discontinuously. If the preceding crossing
+reaches the threshold, the copy loses a full turn of slow drift.
+We give conditions under which the loss of that turn changes
+escape into capture by an attracting cycle.
+
+For example, in the modified Hindmarsh--Rose model of
+Burke et al.\ \cite[\S3]{Burke}, we freeze at the first voltage
+maximum at or below a fixed level. At slow rate $9.8\cdot10^{-6}$
+this is peak~13 and the copy approaches rest. With the same initial
+state at rate $10.2\cdot10^{-6}$, peak~12 qualifies first and
+the copy approaches a periodic orbit.
+We prove that there is exactly one switch between these rates.
+Both peaks exist throughout the interval. At any one rate in the
+interval, freezing at peak~12 gives capture and waiting until
+peak~13 gives escape.
+
+\subsection*{Predicting the switch}
+Measure the displacement of the slow variables, called loads,
+from the fold along a transverse coordinate. Take positive
+displacement on the side where the pair of cycles has disappeared
+and divide by the slow rate $\eps>0$. As a control parameter $u$
+increases from zero, follow the earlier of two consecutive returns.
+Let $-B$ be its initial normalized displacement and $V$ the
+derivative of this displacement with respect to $u$.
+Write $J$ for the change in normalized displacement over the
+turn to the next return at fixed $u$. The two displacements are
+\[
+ d_-(u)=-B+\int_0^u V(w)\,\dd w,\qquad
+ d_+(u)=d_-(u)+J(u).
+\]
+For a curved fold, $J$ integrates the component of the slow motion
+normal to the fold, including the motion of the fold in the chosen
+load coordinate.
+
+Suppose the section data locate the change of return between $L$
+and $U$, where $0<L<U$. Given positive bounds $\vl\le V\le\vh$
+and $J\ge\jl$, the test in Theorem~\ref{thm:switch} is
+\begin{equation}\label{eq:intro}
+                   \vh U<B<\vl L+\jl .
+\end{equation}
+The first inequality keeps the earlier return on the side with
+cycles. By the second, from $L$ onwards a further turn covers the
+remaining distance to the fold. Thus the test needs only one
+initial displacement, a derivative bound and a one-turn integral
+to locate the two loads relative to the fold.
+Both displacements can be negative at $u=0$. In that case the
+later return crosses the fold before the first qualifying return
+changes. Under monotonicity this gives an interval of escape with
+two distinct ends. The first end is a continuous passage through
+the fold. At the second end the selected load jumps by a full turn
+while the two candidate loads stay separated from the fold.
+
+Even with two frozen cycles the initial state of the copy could
+lie outside the basin of the attracting one. We give a derivative
+test on a strip of the frozen return map and identify a region
+from which capture follows on the side with cycles. The test also
+excludes recurrent motion other than fixed points in the strip.
+Such a strip exists locally at an ordinary fold with all other
+multipliers contracting. One must still show that the incoming
+trajectory enters the appropriate part of the strip.
+
+At fixed positive rates the switch persists under small smooth
+perturbations of both vector fields, the initial state and the
+entry rule. The fold can move. The proof combines smooth dependence
+over finite trajectory segments with control of arbitrarily many
+frozen returns. As the rate decreases, the size of an admissible
+perturbation depends on where it acts. For changes to slow feedback
+that leave the approach to the earlier crossing intact, a uniform
+margin using the integral along a frozen turn can give a tolerance
+independent of the rate. In the example of Section~\ref{sec:stability}
+the tolerance for moving the fold is exactly half a turn of drift
+and tends to zero with the rate.
+
+\subsection*{Relation to earlier work}
+The local bifurcation of a return map at a fold of cycles is a
+saddle-node of fixed points \cite{Kuznetsov}. Kirillov and Nekorkin
+\cite{Kirillov} study the delay in losing oscillations at a dynamic
+saddle-node of cycles. Jelbart, Kuehn and Kuntz \cite{Jelbart} estimate
+transition maps and rotations near folded manifolds of cycles in
+systems with three time scales. Burke et al.\ \cite[\S3.2, Fig.~4]{Burke}
+use a section of voltage extrema to relate bursting to a fold in
+the planar fast subsystem. We use their equations and section.
+The stopping rule and the question about the fate of a copy are
+additional to the fast--slow decomposition.
+
+Radhakrishnan et al.\ \cite[Fig.~3]{Freeze} call stopping parameter
+variation upon an early warning a \emph{freeze action}. In their
+experiment the warning may arrive on either side of a Hopf point.
+Here the warning is a condition on successive maxima. Its timing
+changes by a whole turn, and the load held fixed in the copy
+changes with it. This distinguishes the two ends of the escape
+interval even when the load at each candidate peak increases
+with the rate.
+
+Alkhayuon and Ashwin \cite{AA} describe partial tipping when
+some phases of a periodic attractor tip and others continue to
+track the moving attractor. Alkhayuon, Tyson and Wieczorek
+\cite{ATW} relate phase tipping to the position of parts of a
+cycle relative to a basin boundary.
+Chappelle and Rasmussen \cite{CR} also study rate-induced phase
+sensitivity for attracting cycles. In our experiment a single
+release determines the phase and the selection of a return changes
+the frozen vector field itself. Changes in event counts occur in
+discontinuous stroboscopic maps for spiking models \cite{GKC}.
+In spike-adding transitions the number of spikes on a bursting
+orbit changes \cite[\S III]{DKK}. Here both candidate peaks persist as
+transverse returns of a smooth flow. The discontinuity is in the
+index chosen for freezing.
+
+\paragraph*{\textbf{Organization}}
+Section~\ref{sec:frozen} gives the frozen alternatives.
+Section~\ref{sec:switch} proves the criterion for the change of
+return and Section~\ref{sec:stability} treats perturbations.
+We state the Hindmarsh--Rose result in Section~\ref{sec:example}.
+Section~\ref{sec:peaks} establishes the fold and relates exit to
+rest. Section~\ref{sec:rates} estimates the drift and identifies
+the first qualifying peak. Appendix~\ref{app:checks} gives the
+interval calculations used in the proof.
+
+\paragraph*{\textbf{Conventions and notation}}
+A turn is the time between consecutive oriented crossings of the
+chosen section. Entry and exit are tested at crossings, with equality
+included. A frozen cycle is a periodic orbit of the fast equations
+at constant load. All bounds on functions over closed sets include
+the endpoints. We use induced operator norms. Decimals in the data
+and inequalities are exact.

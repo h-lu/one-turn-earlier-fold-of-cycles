@@ -1,0 +1,161 @@
+\section{The frozen peak map and the resting state}\label{sec:peaks}
+
+We now verify Definition~\ref{def:strip} in physical voltage
+coordinates. In the notation of Section~\ref{sec:frozen}, $j=k=0$
+and $v=b$. The section at fixed load is one-dimensional. This also lets us continue the
+return map from the exit all the way to the resting state.
+
+\subsection{An angle between consecutive maxima}
+To locate maxima we use the voltage speed $W=\dot X$ as the
+second fast coordinate. The change from $(X,Y,b)$ to $(X,W,b)$
+is invertible. With
+\begin{equation}\label{eq:lie}
+ f_1(X)=3.9X-2.925X^2-1,\qquad H(X)=X^2(.975X-.95),
+\end{equation}
+the fast equations take the form
+\begin{equation}\label{eq:speed}
+       \dot X=W,\qquad \dot W=C=f_1(X)W-H(X)+10b+10\dot b.
+\end{equation}
+We retain $10\dot b$ for use before freezing.
+
+For a fixed center $h$, write
+\[
+        (X-h,-W)=r(a(\theta),d(\theta)),\qquad r=|X-h|+|W|.
+\]
+The pair $(a,d)$ traverses the polygon with consecutive vertices
+$(1,0),(0,1),(-1,0),(0,-1),(1,0)$, linearly on each of four
+successive unit intervals of $\theta$. Extend it with period four.
+Since $ad'-da'=1$ on each side, putting
+$\Delta=-aC-dW$ gives
+\begin{equation}\label{eq:angle}
+ \frac{\dd \theta}{\dd t}=\frac{\Delta}{r},\qquad
+ \frac{\dd r}{\dd \theta}=\frac{r(d'W+a'C)}{\Delta},\qquad
+ \frac{\dd t}{\dd \theta}=\frac{r}{\Delta}.
+\end{equation}
+The endpoint of one side is the initial state on the next.
+If $r,\Delta>0$, the only zeros of $W$ are at $\theta=0,2$ modulo
+four. At $\theta=0$ we have $C=-\Delta<0$ and at $\theta=2$ we have
+$C=\Delta>0$. Thus an increase of $\theta$ from zero to four gives a
+first return to a voltage maximum.
+
+For the frozen equations use the load box
+\begin{equation}\label{eq:loadbox}
+ b_* = .002064092985,\qquad |b-b_*|\le5.01\cdot10^{-7}.
+\end{equation}
+Take $h=c(b)$, where $H(c)=10b$ and $.99<c<1$. The signs at
+$.99,1$ and $H'>0$ between them give a unique such root, with
+$.99570<c<.99572$. The corresponding equilibrium is
+$(X,Y)=(c,c^2)$. The fast linearization has negative trace
+$f_1(c)$ and positive determinant $H'(c)$. Put $\eta=ar$ and define
+\begin{equation}\label{eq:scaled}
+ \begin{aligned}
+ \bar W&=-d,\qquad
+ K_c(\eta)=H'(c)+(2.925c-.95)\eta+.975\eta^2,\\
+ \bar C&=-d f_1(c+\eta)-a K_c(\eta),\qquad
+ \bar\Delta=-a\bar C-d\bar W .
+ \end{aligned}
+\end{equation}
+Since $H(c+\eta)-H(c)=\eta K_c(\eta)$, we have
+$(W,C,\Delta)=r(\bar W,\bar C,\bar\Delta)$.
+Consequently the equations for a frozen turn are
+\begin{equation}\label{eq:scaledode}
+ \frac{\dd r}{\dd \theta}=\frac{r(d'\bar W+a'\bar C)}{\bar\Delta},
+ \qquad \frac{\dd t}{\dd \theta}=\frac{1}{\bar\Delta}.
+\end{equation}
+They extend to $r=0$ where $\bar\Delta>0$. Positive radii remain
+positive by uniqueness. The solution $r=0$ of the extended
+equations represents the equilibrium.
+
+\subsection{A fold inside a common strip}
+Let $\mathcal R(r,c)$ be the radius at $\theta=4$ from radius $r$ at
+$\theta=0$ in \eqref{eq:scaledode}. The section coordinate $x=1.29-X$
+increases as the peaks get smaller. The entry function in
+\eqref{eq:hrgate} is $Q=x+G-1.29$, and a shift $\tau$ adds
+$\tau$ to $Q$. At fixed load,
+\begin{equation}\label{eq:pm}
+ \begin{aligned}
+ r&=1.29-x-c,\qquad P(x,b)=1.29-c-\mathcal R(r,c),
+               \qquad F(x,b)=P(x,b)-x,\\
+ P_x&=\mathcal R_r,\qquad F_{xx}=-\mathcal R_{rr},\qquad
+ F_b=\frac{10}{H'(c)}(\mathcal R_r-1-\mathcal R_c).
+ \end{aligned}
+\end{equation}
+In particular, when differentiating with respect to $b$ at fixed
+$x$, both the input radius and the center vary.
+
+Take
+\begin{equation}\label{eq:striphr}
+ K=[-.006,.005],\quad c_-=-.003,\quad c_+=.004,\quad
+ \xout=.0045,\quad d_0=5\cdot10^{-7}.
+\end{equation}
+We use the following interval bounds, with the calculation given
+in Appendix~\ref{app:checks}. On $K$ and \eqref{eq:loadbox} the
+denominator $\bar\Delta$ exceeds $.16$ throughout each turn.
+The return time lies in $(7.96,8.31)$, the returned voltage in
+$(1.2849,1.296)$, and
+\begin{equation}\label{eq:peakderivs}
+ .94<P_x<1.04,\qquad 2.7<F_{xx}<7.2,\qquad 15<F_b<18 .
+\end{equation}
+For the smaller bracket
+\[
+ X_*=1.289344383744,\quad x_*=1.29-X_*,\qquad
+ b^\pm=b_*\pm2\cdot10^{-13}
+\]
+the bounds at the single section coordinate $x_*$ are
+\begin{equation}\label{eq:peakfold}
+ \begin{gathered}
+ F(x_*,b^-)<-2.5\cdot10^{-12},\qquad F(x_*,b^+)>2.5\cdot10^{-12},\\
+ |F_x(x_*,b)|<1.4\cdot10^{-9}\qquad(b^-\le b\le b^+).
+ \end{gathered}
+\end{equation}
+
+We deduce the fold from these inequalities. For $b^-\le b\le b^+$
+the minimum of $F(\cdot,b)$ on $K$ is unique and lies within
+$10^{-9}$ of $x_*$, since $F_x$ increases at rate at least $2.7$.
+At $b^-$ the minimum is negative. At $b^+$ the quadratic lower
+bound from \eqref{eq:peakderivs} gives
+\[
+ \min_K F(\cdot,b^+)
+ \ge F(x_*,b^+)-\frac{F_x(x_*,b^+)^2}{2\cdot 2.7}>0.
+\]
+The minimum is continuous and strictly increasing in $b$ by
+\eqref{eq:peakderivs}. Hence $F=F_x=0$ at a unique fold with
+\begin{equation}\label{eq:foldhr}
+              b^-<b_F<b^+,\qquad |x_F-x_*|<10^{-9}.
+\end{equation}
+For $|b-b_F|\le d_0$ we remain in \eqref{eq:loadbox}. Outside
+$(c_-,c_+)$ in $K$ we have $|x-x_F|>.00334$, so
+\[
+       F(x,b)\ge \tfrac{2.7}{2}(x-x_F)^2-18d_0>6\cdot10^{-6}.
+\]
+In the scalar case \eqref{eq:cone} reduces to $\inf P_x>0$.
+This proves the strip conditions with inlet $-.006<x<-.003$.
+The return is defined on a neighborhood of these compact input
+sets by strict angular positivity and transversality.
+In particular $D=b-b_F$ determines the fate in
+Proposition~\ref{prop:fate} for every initial peak in this inlet.
+
+\subsection{Convergence after exit}
+On the last turn before exit the input still lies in $K$.
+By the return bounds on $K$ the first peak satisfying the exit
+test has $1.2849<X\le1.2855$. Thus $0<X-c<.29$.
+To decide what happens next, we follow all maxima, including those
+outside the patch used to define exit.
+
+On $0\le r\le .29$ and \eqref{eq:loadbox} the extended equations
+\eqref{eq:scaledode} have $\bar\Delta>.17$ over a turn and the
+time integral lies in $(6.25,8.01)$. Appendix~\ref{app:checks}
+gives the bounds
+\begin{equation}\label{eq:resthr}
+ \begin{aligned}
+ .93<\mathcal R_r(r,c)&<.97 &&(0\le r\le .03),\\
+ \mathcal R(r,c)-r&<-1.5\cdot10^{-5} &&(.03\le r\le .29).
+ \end{aligned}
+\end{equation}
+The peak radii reach $[0,.03]$ in finitely many turns. Since
+$\mathcal R(0,c)=0$, they then tend to zero geometrically.
+Continuous dependence in \eqref{eq:scaledode} gives convergence
+between peaks as well. The positive lower bound on the turn time
+excludes accumulation in finite time. Hence the frozen copy
+converges to $(c,c^2)$ whenever it exits from the inlet.
+This last conclusion uses the planar equations beyond the strip.

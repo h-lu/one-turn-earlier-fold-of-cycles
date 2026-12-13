@@ -1,0 +1,102 @@
+% Compile three times with pdfLaTeX, or run make pdf.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,hmargin=20mm,vmargin=22mm]{geometry}
+\emergencystretch=3em
+\AtBeginDocument{\raggedbottom}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{inkblue}{HTML}{164F70}
+\definecolor{earth}{HTML}{93411B}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+ bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdfauthor={Haibo Lu},pdftitle={When entering one turn earlier changes escape into capture at a fold of cycles},
+ pdfsubject={Slow drift, first entry and frozen dynamics},
+ pdfkeywords={fold of cycles, first return, slow feedback, capture, Hindmarsh-Rose, rigorous numerics}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\input{math-unicode}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dpar}{\mathcal D}
+\newcommand{\lin}{\mathsf L}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\load}{\mathcal P}
+\newcommand{\vl}{\nu_{\rm lo}}
+\newcommand{\vh}{\nu_{\rm hi}}
+\newcommand{\jl}{j_{\rm lo}}
+\newcommand{\jh}{j_{\rm hi}}
+\newcommand{\Bl}{B_{\rm lo}}
+\newcommand{\Bh}{B_{\rm hi}}
+\newcommand{\ql}{q_{\rm lo}}
+\newcommand{\qh}{q_{\rm hi}}
+\newcommand{\fl}{x_{\rm L}}
+\newcommand{\fr}{x_{\rm R}}
+\newcommand{\xout}{x_{\rm out}}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Dset}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\title[Entering one turn earlier at a fold of cycles]{When entering one turn earlier changes escape into capture at a fold of cycles}
+\keywords{Slow drift, fold of periodic orbits, Poincar\'e map, first entry, Hindmarsh--Rose model, computer-assisted proof}
+
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\email{luhaibo1985@gmail.com}
+\date{December 14, 2026}
+
+\begin{document}
+\begin{abstract}
+Near a fold of periodic orbits, we copy the state at the first
+return that meets a threshold and freeze the slow variables in
+the copy. When does entering one turn earlier change escape
+into capture? We give a sufficient condition comparing the
+normalized distance to the fold at a reference parameter, its
+variation along the earlier return and the drift over one turn.
+A cone estimate controls the frozen motion in any number of
+contracting directions. The switch persists under small smooth
+perturbations at fixed positive rates. We also study how the
+admissible perturbations depend on the rate. In a modified
+Hindmarsh--Rose neuron we prove that increasing only the slow
+rate moves freezing from the thirteenth voltage peak to the twelfth.
+The later copy approaches rest and the earlier copy converges to
+an attracting cycle.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+\input{sections/introduction}
+\input{sections/frozen}
+\input{sections/switch}
+\input{sections/stability}
+\input{sections/hindmarsh-rose}
+\input{sections/peaks}
+\input{sections/rates}
+\appendix
+\input{sections/validation}
+\section*{Declaration of AI use}
+During the preparation of this manuscript, OpenAI's GPT-6.3 Astra
+was used to assist with research, computation, drafting, and revision.
+The author takes responsibility for the content of the manuscript.
+
+\input{references}
+\end{document}

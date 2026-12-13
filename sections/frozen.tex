@@ -1,0 +1,219 @@
+\section{Capture and exit for the frozen return map}\label{sec:frozen}
+
+The side of the fold on which the load lies determines the local
+number of fixed points. To determine the fate of a copy we also need to locate
+its initial state. We give a criterion that uses derivatives on a
+fixed strip, so it can be checked before following the trajectory.
+
+\subsection{The motion up to freezing}
+For $u\in[0,U]$ consider
+\begin{equation}\label{eq:system}
+ \dot p=f(p,v,u),\qquad \dot v=\eps(u)g(p,v,u),\qquad
+ (p,v)(0)=w_0(u),\qquad \eps(u)>0 .
+\end{equation}
+The fast state $p$ has dimension $k+2$, $k\ge0$, and the load
+$v$ has dimension $j+1$, $j\ge0$. We use local coordinates
+$v=(b,z)$ near the fold. The fields are $C^2$ and the rate and
+release are $C^1$, on neighborhoods of the domains used below.
+The parameter $u$ is fixed during each experiment.
+
+Take an oriented section $\Sigma_u$ with coordinates $(x,m,v)$,
+$x\in\RR$, $m\in\RR^k$. We allow a section that depends on the
+load. A crossing in the prescribed patch qualifies if its entry
+function $Q(x,m,v,u)$ is nonnegative. At the first qualifying
+crossing at positive time, copy the full state and set $\dot v=0$
+in the copy.
+The original continues by \eqref{eq:system}. We use its crossings
+to define candidate states even after one of them has qualified.
+The section is $C^2$ and $Q$ is $C^1$.
+
+In the copy let $P$ denote the first return at fixed $(v,u)$,
+\begin{equation}\label{eq:frozen}
+ P(x,m)=(x+A(x,m,v,u),M(x,m,v,u)).
+\end{equation}
+We work where it is a $C^2$ transverse first return of positive
+duration. For a prescribed continuous outer threshold $\xout(v,u)$,
+the copy exits on the first subsequent return with $x\ge\xout$.
+We say that the copy escapes if it exits in finite time, and
+that it is captured if it converges to a cycle without exit. We specify
+separately capture by the attracting cycle and convergence to the
+cycle at the fold.
+
+\subsection{A strip containing the fold}
+The assumptions below concern the frozen flow alone. Let $\B$
+be a closed ball of positive radius in a fixed norm on $\RR^k$,
+with the singleton convention for $k=0$. Write
+\[
+ K=[\fl,\fr]\times\B,\qquad
+ \fl<c_-<c_+<\xout(v,u)<\fr .
+\]
+We require \eqref{eq:frozen} on a neighborhood of $K$, with the
+output coordinates defined also for a return crossing $\fr$.
+Only pre-exit inputs need lie in $K$.
+
+\begin{definition}\label{def:strip}
+The frozen map satisfies the \emph{strip conditions} on $K$ if
+the following hold uniformly for $u\in[0,U]$, $z$ in a compact
+box $\Z$ and $|D|\le d_0$, where $d_0>0$ and
+\begin{equation}\label{eq:distance}
+ D(v,u)=b-b_F(z,u)
+\end{equation}
+for a $C^1$ function $b_F$.
+\begin{itemize}
+\item The left boundary satisfies $A(\fl,m,v,u)>0$.
+The transverse coordinates satisfy $M(K)\subset
+\operatorname{int}\B$. For some $\kappa>0$,
+\begin{equation}\label{eq:cone}
+\begin{aligned}
+ p_*&=\inf(1+A_x)-\kappa\sup\norm{A_m},\\
+ s_*&=\sup\norm{M_m}+\kappa^{-1}\sup\norm{M_x},\qquad
+ t_*=\sup\norm{M_m}+\kappa\sup\norm{A_m},\\
+ \max(s_*,t_*)&<\min(1,p_*).
+\end{aligned}
+\end{equation}
+The extrema include the parameter ranges. Empty blocks have norm zero.
+\item Let $m=\psi(x,v,u)$ solve $M(x,m,v,u)=m$. Set
+\begin{equation}\label{eq:F}
+ F(x,b,z,u)=A(x,\psi(x,v,u),v,u).
+\end{equation}
+On $[c_-,c_+]$ we have $F_{xx}>0$ and $F_b>0$.
+At $b=b_F(z,u)$ there is $x_F(z,u)\in(c_-,c_+)$
+with $F=F_x=0$. On $[\fl,c_-]\cup[c_+,\fr]$ we require
+$F>0$ for the full load range.
+\end{itemize}
+The set of allowed starting points in $K$ is
+\begin{equation}\label{eq:inlet}
+ \mathcal E=\{(x,m)\in\operatorname{int}K:
+                  x+\diam(\B)/\kappa<c_-\}.
+\end{equation}
+\end{definition}
+
+Existence and uniqueness of $\psi$ follow from contraction in $m$
+by \eqref{eq:cone}. It is $C^2$ by the implicit function theorem.
+This graph is used to solve the fixed point equations. Its invariance
+under $P$ is unnecessary.
+
+\begin{proposition}\label{prop:fate}
+Under Definition~\ref{def:strip}, a copy starting in $\mathcal E$
+has the following alternatives.
+For $D<0$ it converges to the attracting cycle with the smaller
+section coordinate. For $D=0$ it converges to the fold cycle from
+the left on the section. For $D>0$ it exits in finitely many
+turns. In fact any frozen orbit whose every return stays in $K$
+converges on the section to a fixed point.
+\end{proposition}
+
+\begin{proof}
+We first identify the fixed points and their multipliers. We then
+compare pairs of points to determine which limits are possible.
+
+\noindent\textbf{Step 1. Fixed points.}
+For $D=0$ strict convexity gives a unique zero of $F$.
+For $D<0$ the value at $x_F$ is negative and both endpoint
+values at $c_\pm$ are positive. There are two simple zeros,
+with $F_x<0$ at the smaller and $F_x>0$ at the larger.
+For $D>0$ the minimum on the central interval is positive.
+The exterior inequalities exclude all other fixed points.
+
+At a fixed point write the derivative of $P$ as
+$\left(\begin{smallmatrix}a&b_1\\ c&E\end{smallmatrix}\right)$.
+The slope map
+\[
+       v_1\longmapsto \frac{c+Ev_1}{a+b_1v_1}
+\]
+takes $\norm{v_1}\le\kappa$ into itself since the denominator is
+at least $p_*$ and the numerator has norm at most $\kappa s_*$.
+Brouwer's theorem gives a fixed slope $v_1$. The corresponding
+eigenvalue $\lambda=a+b_1v_1$ is positive. Using $m-v_1x$ as the
+other linear coordinate, the remaining block is $E-v_1b_1$,
+of norm at most $t_*<\min(1,p_*)$. For $k=0$ we simply take
+$\lambda=a$. Since $\psi_x=(I-E)^{-1}c$, the Schur complement
+gives
+\begin{equation}\label{eq:det}
+        \det(I-DP)=-\det(I-E)F_x .
+\end{equation}
+Both $\det(I-E)$ and $\det(I-E+v_1b_1)$ are positive. Hence
+$\lambda<1$ at the smaller zero and $\lambda>1$ at the larger.
+At the fold the multiplier $1$ is simple. The signs of
+$F_{xx}$ and $F_b$ give the nondegenerate quadratic contact and
+its unfolding.
+
+\noindent\textbf{Step 2. Infinite sequences of returns.}
+Denote the difference between two input points by
+$(\delta x,\delta m)$ and between their images by
+$(\delta x',\delta m')$. Integration on the segment in $K$ gives
+\begin{equation}\label{eq:order}
+\begin{aligned}
+ \norm{\delta m}\le\kappa|\delta x|,\quad \delta x\ne0
+ &\ \Longrightarrow\
+ \frac{\delta x'}{\delta x}\ge p_*,\qquad
+ \norm{\delta m'}\le \kappa s_*|\delta x|,\\
+ \norm{\delta m}>\kappa|\delta x|
+ &\ \Longrightarrow\ \norm{\delta m'}\le s_*\norm{\delta m}.
+\end{aligned}
+\end{equation}
+For consecutive returns in $K$, once the first inequality on the
+left holds, it continues to hold. The $x$ sequence is then monotone
+or constant. If the orbit stays in $K$, the sum of its absolute
+$x$ increments is finite, and so is the sum of the norms of the
+$m$ increments. If the first cone is never reached, both series
+converge by the second line. In either case the limit is a fixed
+point by continuity.
+
+\noindent\textbf{Step 3. The initial state.}
+The first component of $P$ is increasing in $x$ at fixed $m$.
+Together with the left boundary inequality and the image of $M$,
+this keeps every return before exit in $K$. When $D\le0$,
+compare the starting point with the smaller fixed point, using the
+fold point at equality. By \eqref{eq:inlet} the difference belongs
+to the first cone in \eqref{eq:order}, with the starting point
+strictly to the left. This order persists, so exit is impossible.
+The only possible limit is that fixed point. At $D>0$ Step~2
+rules out an infinite sequence without exit. The return durations
+are bounded above and away from zero on the compact strip.
+Continuous dependence over one turn gives convergence in distance
+to the corresponding periodic orbit between crossings.
+\end{proof}
+
+\subsection{Local availability of the strip}
+The derivative test accommodates any number of contracting directions.
+The next result explains which part of the geometry follows locally
+from an ordinary fold and which part still requires information
+about the incoming trajectory.
+
+\begin{proposition}\label{prop:local}
+Suppose a $C^2$ family of frozen returns has a fixed point
+with a simple multiplier
+$1$ and every other multiplier has modulus less than one. Suppose
+the scalar fixed point equation obtained by eliminating the
+contracting variables has nonzero second derivative in the neutral
+direction and nonzero derivative in one load direction. Then,
+after a change of coordinates, Definition~\ref{def:strip} holds on
+arbitrarily small strips with nonempty $\mathcal E$, for sufficiently
+small parameter neighborhoods.
+\end{proposition}
+
+\begin{proof}
+Translate the fixed point to zero and split the derivative into
+$\diag(1,E)$ along its invariant subspaces. Use a norm with
+$\norm E<1$, available by scaling a Jordan basis. Then $M_x=A_m=0$
+at zero and \eqref{eq:cone} holds nearby with $\kappa=1$.
+Choose the orientations of $x$ and $b$ so that $F_{xx},F_b>0$.
+At the origin $\psi_x=0$, whence $A_{xx}=F_{xx}>0$.
+The Jacobian determinant of $(F,F_x)$ in $(x,b)$ is
+$-F_b F_{xx}\ne0$ at the fold. Thus $(x_F,b_F)$ continues in
+the remaining parameters.
+
+For $h>0$ take $|x|\le 2h$, $\norm m\le\gamma h$ and
+$c_\pm=\pm h/2$. At the base parameter, Taylor expansion gives
+\[
+ A(-2h,m)=2 A_{xx}(0)h^2+O((\gamma+\gamma^2)h^2)+o(h^2),
+ \qquad \norm{M(x,m)}\le\norm E\,\gamma h+O(h^2).
+\]
+Choose $\gamma<1/4$ small and then $h$ small. Both boundary
+conditions hold strictly, and $F>0$ off the central interval by
+convexity. Points at $x=-h$ with $m$ interior satisfy
+\eqref{eq:inlet}, and we may take $\xout=h$.
+For each fixed $h$ the strict inequalities persist on a sufficiently
+small parameter box about the continued fold.
+\end{proof}

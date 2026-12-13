@@ -1,0 +1,179 @@
+\section{A change in the first qualifying return}\label{sec:switch}
+
+We now follow the original trajectory through two successive returns.
+We keep the labels of both crossings fixed as the parameter changes.
+This allows us to differentiate their states even where the
+first qualifying time is discontinuous.
+
+\subsection{Data from the earlier return and one turn of motion}
+Let $0<t_-(u)<t_+(u)$ be consecutive transverse crossings of
+$\Sigma_u$ along \eqref{eq:system}, depending $C^1$ on $u$.
+Write $W_\pm=(x_\pm,m_\pm,v_\pm)$ for the crossing states and
+$q_\pm=Q(W_\pm,u)$. Suppose no earlier crossing qualifies.
+Suppose $z(t)\in\operatorname{int}\Z$ along the intervening turn.
+Both candidates are in the prescribed patch and satisfy
+\begin{equation}\label{eq:admissible}
+ (x_\pm,m_\pm)\in\mathcal E,\quad z_\pm\in\operatorname{int}\Z,
+                 \qquad |D(v_\pm,u)|<d_0 .
+\end{equation}
+To track the change in load, put
+\begin{equation}\label{eq:data}
+ \begin{gathered}
+ d_\pm(u)=\frac{D(v_\pm(u),u)}{\eps(u)},\qquad
+ B=-d_-(0),\qquad V(u)=d_-'(u),\\
+ J(u)=\int_{t_-(u)}^{t_+(u)}
+          D_v(v(t),u)\,g(p(t),v(t),u)\,\dd t .
+ \end{gathered}
+\end{equation}
+In load coordinates the integrand is
+$g_b-\nabla_z b_F\cdot g_z$, where $g_b,g_z$ are the components
+of $g$. Thus the normal velocity includes motion of the fold with $z$.
+The row $D_v$ is a normal covector, with its scale fixed by
+\eqref{eq:distance}.
+At fixed $u$, integration of \eqref{eq:system} gives the identities
+\begin{equation}\label{eq:two}
+ d_-(u)=-B+\int_0^u V(w)\,\dd w,\qquad d_+(u)=d_-(u)+J(u).
+\end{equation}
+The derivative $V$ includes changes in the time of the earlier
+crossing, in the fold and in the normalization.
+
+All three inputs in \eqref{eq:data} can be estimated without
+selecting an entry. For example, if
+$g_b-\nabla_z b_F\cdot g_z\ge c>0$ over a tube of turns of
+duration at least $T_0$, then $J\ge cT_0$. Bounding the integral
+directly can give more room when the integrand varies considerably.
+For a section $S(w,u)=0$ in full-state coordinates $w=(p,v)$,
+let $Y=\partial_u w(t,u)$ at fixed $t$. If $\dot w=\mathcal X(w,u)$,
+then
+\begin{equation}\label{eq:variation}
+ \begin{aligned}
+ \dot Y&=\mathcal X_w Y+\mathcal X_u,\qquad Y(0)=w_0'(u),\\
+ t_-'&=-\frac{S_wY+S_u}{S_w\mathcal X}\bigg|_{t_-},
+ &\frac{\dd}{\dd u}w(t_-(u),u)&=Y(t_-,u)+\mathcal X(t_-,u)t_-'.
+ \end{aligned}
+\end{equation}
+Here and below a field evaluated at a time is evaluated along the
+trajectory. Thus $V$ can be bounded using only the segment up to $t_-$.
+A lower bound on $q_+$ can likewise come from a lower bound on
+the increase of $Q$ over one turn and a lower bound on $q_-$.
+
+\subsection{A sufficient test with strict margins}
+We separate the location of the entry threshold from the variation
+of the load. The following hypotheses use interval bounds on three
+quantities, so errors in their estimation need not be correlated.
+
+\begin{theorem}\label{thm:switch}
+Assume the strip conditions of Definition~\ref{def:strip}
+and the crossing hypotheses
+through \eqref{eq:admissible}. For some $0<L<U$, suppose
+\begin{equation}\label{eq:gate}
+ q_+>0,\qquad q_-'>0\quad(0\le u\le U),\qquad
+                     q_-(L)<0<q_-(U).
+\end{equation}
+Let positive constants bound the data in \eqref{eq:data} by
+\[
+ \Bl\le B\le\Bh,\qquad \vl\le V\le\vh,\qquad
+                              \jl\le J\le\jh .
+\]
+Suppose
+\begin{equation}\label{eq:margins}
+       \delta_-=\Bl-\vh U>0,\qquad
+       \delta_+=\jl+\vl L-\Bh>0 .
+\end{equation}
+There is a unique $\xi\in(L,U)$ at which first entry advances by
+one return. On $[L,\xi)$ the frozen copy exits. On $[\xi,U]$ it
+converges to the attracting cycle. Throughout $[L,U]$ the two
+candidate loads satisfy
+\begin{equation}\label{eq:separated}
+             d_-\le-\delta_-,\qquad d_+\ge\delta_+ .
+\end{equation}
+The entry time drops by $t_+(\xi)-t_-(\xi)$ and the signed load
+coordinate at entry drops by $\eps(\xi)J(\xi)$.
+
+If also $\Bl>\jh$, both candidates at $u=0$ give capture. There
+is at least one zero of $d_+$ before $L$, and every such zero
+belongs to
+\begin{equation}\label{eq:left}
+ \left[\frac{\Bl-\jh}{\vh},\ \frac{\Bh-\jl}{\vl}\right]\subset(0,L).
+\end{equation}
+If in addition $V+J'>0$ on $[0,L]$, there is a unique zero $\alpha$.
+The set of parameters giving escape in $[0,U]$ is then
+$(\alpha,\xi)$. At $\alpha$ the copy converges to the fold cycle.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:gate}, $q_-$ has a unique zero $\xi$. Before it
+the first qualifying return is $t_+$. At and after it the first
+is $t_-$. For $0\le u\le U$, \eqref{eq:two} gives
+\begin{equation}\label{eq:envelopes}
+ -\Bh+\vl u\le d_-(u)\le-\Bl+\vh u,\qquad
+ -\Bh+\vl u+\jl\le d_+(u)\le-\Bl+\vh u+\jh .
+\end{equation}
+The upper bound on $d_-$ is at most $-\delta_-$ on the whole
+interval. For $u\ge L$ the lower bound on $d_+$ is at least
+$\delta_+$. Thus Proposition~\ref{prop:fate} gives the two fates.
+Continuity of the crossing branches and \eqref{eq:two} give the
+stated jumps, with the value at equality taken on the earlier branch.
+
+If $\Bl>\jh$, both initial displacements are negative.
+The intermediate value theorem and \eqref{eq:envelopes} give a zero
+of $d_+$ and the bounds \eqref{eq:left}. All these parameters use
+$t_+$ for entry. When $V+J'>0$, the zero is simple and unique and
+the sign changes from negative to positive. Applying
+Proposition~\ref{prop:fate} on each side and at equality proves the
+remaining assertions.
+\end{proof}
+
+There are two distinct ends of the escape interval. At $\alpha$
+the selected state is continuous and the frozen field loses its
+cycles. At $\xi$ the choice of state changes while both candidate
+loads are separated from the fold. In particular the test
+\eqref{eq:margins} at this second end needs only a lower bound
+on $J$.
+
+\subsection{Varying the entry threshold}
+The width in the threshold variable can also be expressed in
+terms of the change of load per turn. Replace the qualifying rule
+by $Q\ge c$ and vary $c$ in an open interval on which the preceding
+exclusions and $q_+>c$ continue to hold. Suppose $q_-$ increases
+strictly and $c$ lies in the interior of its range. The return changes
+at $\xi(c)=q_-^{-1}(c)$. We call the switch \emph{strict} if the
+copy escapes on an open interval immediately to the left of the
+change and converges to an attracting cycle at the change and on
+an interval immediately to its right.
+
+\begin{corollary}\label{cor:threshold}
+Assume the strip and crossing conditions and $J>0$. Suppose
+$d_+$ and $d_-$ are strictly increasing with interior zeros
+$\alpha_+$ and $\alpha_-$, and $0<\vl\le V\le\vh$.
+Among the allowed thresholds the strict switch from escape to
+attracting capture occurs exactly for
+\[
+              q_-(\alpha_+)<c<q_-(\alpha_-).
+\]
+If $\ql\le q_-'\le\qh$ with $\ql>0$, the span between these
+threshold values satisfies
+\begin{equation}\label{eq:thresholdwidth}
+ \frac{\ql}{\vh}J(\alpha_+)\le
+ q_-(\alpha_-)-q_-(\alpha_+)\le
+ \frac{\qh}{\vl}J(\alpha_+).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:two}, $d_-(\alpha_+)=-J(\alpha_+)<0$, so
+$\alpha_+<\alpha_-$. The later return gives escape on a left
+neighborhood of the change exactly when $\xi(c)>\alpha_+$.
+The earlier return gives attracting capture at and immediately
+after the change exactly when $\xi(c)<\alpha_-$. Finally,
+\[
+ \int_{\alpha_+}^{\alpha_-}V(u)\,\dd u=J(\alpha_+).
+\]
+Bounding this integral and the integral of $q_-'$ over the same
+interval proves \eqref{eq:thresholdwidth}.
+\end{proof}
+
+Theorem~\ref{thm:switch} can be used when the earlier branch stays
+below the fold on the entire parameter interval. This is the case
+in the application, where \eqref{eq:margins} gives a range of
+allowed thresholds directly from $q_-(L)$ and $q_-(U)$.

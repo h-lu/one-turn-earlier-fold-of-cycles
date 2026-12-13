@@ -1,0 +1,270 @@
+\section{Persistence and the size of the perturbation}\label{sec:stability}
+
+The strict margins concern quantities evaluated at returns. To
+use them for differential equations we first estimate the effect of
+changing these quantities. We then verify their continuity under
+changes of the vector fields and of the rule for locating a return.
+
+\subsection{Errors in the load and the entry function}
+Keep the parameter interval fixed and use tildes for the perturbed
+data. Suppose the strip and crossing conditions still hold, and
+\[
+ |\widetilde B-B|\le e_B,\qquad
+ \norm{\widetilde V-V}_\infty\le e_V<\vl,\qquad
+ \norm{\widetilde J-J}_\infty\le e_J<\jl .
+\]
+To preserve the switch at first entry, it suffices that
+\begin{equation}\label{eq:budgets}
+ e_B+Ue_V<\delta_-,\qquad e_B+Le_V+e_J<\delta_+
+\end{equation}
+and that \eqref{eq:gate} hold for the perturbed functions. Indeed,
+use the enlarged intervals in \eqref{eq:envelopes}. In fact, on
+$[L,U]$ it suffices to know the lower bound
+$\widetilde J\ge\jl-e_J$. For the entry test set
+\[
+ \gamma=\min\{-q_-(L),q_-(U),\min q_+\},\qquad
+ \ql=\min q_-'>0 .
+\]
+If both $q_-$ and $q_+$ change in uniform norm by at most $e_q<\gamma$
+and $\norm{\widetilde q_-'-q_-'}_\infty<\ql$, then
+\begin{equation}\label{eq:motion}
+ |\widetilde\xi-\xi|\le e_q/\ql .
+\end{equation}
+This follows by evaluating $q_-$ at the perturbed zero and applying
+the mean value theorem. When $\Bl>\jh$, the additional inequality
+$e_B+e_J<\Bl-\jh$ preserves capture at $u=0$. To retain the
+unique continuous crossing it suffices also to preserve
+$V+J'>0$ on $[0,L]$.
+
+\subsection{Changes of the differential equations}
+First entry involves a condition on the whole preceding trajectory.
+We state the separation needed to ensure that a perturbation cannot
+introduce a new qualifying crossing far from the two under study.
+
+\begin{theorem}\label{thm:open}
+Assume the hypotheses of Theorem~\ref{thm:switch}. Assume also
+that the original segments from release through $t_+$ and the
+frozen arcs defining $P$ on the compact input set lie in the
+interiors of fixed compact flow domains. The marked crossings and
+the returns defining $P$ are interior to their section patches.
+Require the following separations, uniformly in the inputs.
+\begin{itemize}
+\item Outside small transverse neighborhoods of the marked crossings,
+the segment preceding $t_-$ misses the closed qualifying set.
+For a defining function $S$ with positive orientation, exclude
+$S=0$, $\dot S\ge0$, $Q\ge0$ also on the edge of the patch.
+\item Away from the initial and terminal crossings of each return
+arc, the arc misses $S=0$, $\dot S\ge0$ on the closed patch used
+for that return, with $\dot S$ taken along the corresponding field. This applies to the
+turn from $t_-$ to $t_+$ as well as to the frozen arcs.
+\end{itemize}
+The switch persists for all sufficiently small joint changes of
+$f,g$ and the section in $C^2$, of $\eps,w_0,Q$ in $C^1$,
+and of $\xout$ in $C^0$. These norms are on the fixed domains,
+including the control parameter. Section patches are identified by
+nearby charts preserving the load coordinates. The load is still
+frozen at the first qualifying crossing. The fold in the perturbed
+test is that of the perturbed frozen equations. The conclusions
+about the unique continuous crossing persist if their strict
+hypotheses hold initially.
+\end{theorem}
+
+\begin{proof}
+The segments before freezing have a common finite upper time bound
+since $t_+$ is continuous on a compact interval. By continuous
+dependence of the flow and its first variations and by
+\eqref{eq:variation}, the two crossings persist as $C^1$ functions
+close to the original ones. Transversality gives unique crossings
+in the marked neighborhoods. On the remaining compact parts of
+the segments the separation assumptions exclude earlier qualifying
+hits and intervening returns. This argument does not count
+crossings near a different part of the section where entry is
+impossible.
+
+For the frozen vector fields, transversality on the compact family of
+return arcs gives $C^2$ dependence of the return on its inputs and
+continuity of the map in the $C^2$ norm as the data vary.
+The same separations ensure that these are still first returns.
+The inequalities in \eqref{eq:cone} and the two boundary conditions
+persist. The implicit solution of $M=m$ stays close in $C^2$.
+At each fold the Jacobian in Proposition~\ref{prop:local} is
+uniformly invertible. The implicit function theorem on a finite
+cover therefore gives nearby $C^1$ functions $\widetilde x_F$,
+$\widetilde b_F$. The solutions agree on overlaps by local
+uniqueness. Compactness and the strict inequalities preserve the
+central and exterior tests on the recentered domain, using the
+neighborhood on which $P$ is defined.
+
+In particular the candidates remain in \eqref{eq:admissible}.
+Since $\min\eps>0$, both $d_\pm$ and the two entry functions are
+close in $C^1$. By \eqref{eq:two}, $J=d_+-d_-$ is also close in
+$C^1$. We can thus satisfy \eqref{eq:budgets}, the requirements
+for \eqref{eq:motion} and any of the additional strict inequalities
+in the statement. The convergence and exit claims follow for the
+new frozen map from Proposition~\ref{prop:fate}. In particular
+we need no common bound on the number of turns made by the copies.
+\end{proof}
+
+\subsection{A test using only the frozen turn}\label{sec:uniform}
+There is a stronger conclusion for changes of feedback that
+leave the approach to $t_-$ intact. In this case we can estimate
+the admissible change in $g$ from a single frozen arc, uniformly
+as the rate tends to zero. The incoming crossing still has to be
+controlled as a function of the parameter.
+
+Keep $f,g,Q$ and the section fixed. Let $\lambda>0$ index a family
+of rates $\eps_\lambda(u)>0$ and releases, with
+$\max_u\eps_\lambda(u)\to0$ as $\lambda\to0$. For a possible
+earlier crossing $W=(x,m,v)$, denote by $\bar p(t)$ its frozen
+fast orbit, by $\bar T$ its first return time and by $\bar W$
+its next section point. Write
+\begin{equation}\label{eq:frozenflux}
+ \mathcal H(p,v,u)=D_v(v,u)g(p,v,u),\qquad
+ J_0(W,u)=\int_0^{\bar T}\mathcal H(\bar p(t),v,u)\,\dd t .
+\end{equation}
+Here $g$ is evaluated along the frozen orbit although its load
+equations are inactive.
+
+\begin{theorem}\label{thm:uniform}
+Assume the strip conditions of Definition~\ref{def:strip}
+and fix $0<L<U$. For all small $\lambda$ suppose
+the system with feedback $g$ has an earlier transverse crossing
+$W_-(u)$ depending $C^1$ on $u$, with no prior qualifying crossing.
+Suppose $q_-'>0$, $q_-(L)<0<q_-(U)$, and use common bounds
+$\Bl\le B\le\Bh$, $0<\vl\le V\le\vh$ on $[0,U]$.
+
+Let a compact set of pairs $(W,u)$ contain all these earlier
+crossings. Throughout this set require that $W$ and $\bar W$
+satisfy \eqref{eq:admissible} in the interior of the entry patch,
+that $Q(\bar W,u)>0$ and that the frozen arcs satisfy the
+return separation of Theorem~\ref{thm:open}. On a fixed compact
+neighborhood of these arcs put $N_*=\sup\norm{D_v}$. Take
+$T_*>\max\bar T$ and $j_0\le\min J_0$ on the input set.
+Suppose $r\ge0$ satisfies
+\begin{equation}\label{eq:uniform}
+             \vh U<\Bl,\qquad
+             \Bh<\vl L+j_0-rT_*N_* .
+\end{equation}
+Replace $g$ by $g+R_\lambda$, where $R_\lambda$ is $C^2$,
+vanishes along the unmodified trajectories through $t_-$, and
+$\norm{R_\lambda}\le r$ on the arc neighborhood. Then for all
+sufficiently small $\lambda$, uniformly in these changes,
+first entry advances at the same $\xi=\xi_\lambda$ as for
+$R_\lambda=0$.
+The copy exits on $[L,\xi)$ and converges to the attracting
+cycle on $[\xi,U]$.
+\end{theorem}
+
+\begin{proof}
+Uniqueness preserves the trajectory up to $t_-$. Restart time
+there and extend each frozen arc a short time beyond $\bar T$.
+On this bounded time interval the full trajectory differs from
+$(\bar p(t),v_-)$ by $O(\eps_\lambda)$, uniformly. Indeed the
+field $(f,0)$ is Lipschitz on a neighborhood of the compact arcs,
+and the extra velocity is bounded by
+$\eps_\lambda(\sup\norm g+r)$. Gronwall's inequality up to a
+first departure excludes departure for small $\lambda$. The
+velocities are also $O(\eps_\lambda)$ close. Thus transversality
+and separation give a first return of duration
+$T=\bar T+O(\eps_\lambda)$. Its state is close to $\bar W$, so
+\eqref{eq:admissible} and $q_+>0$ hold uniformly. In particular
+the shape stays inside the domain of $D$ for this turn.
+
+Let $\eta$ bound the distance between the two paths at equal
+times up to $\min(T,\bar T)$, and let $\omega_{\mathcal H}$ be a uniform
+modulus of continuity of $\mathcal H$ on the neighborhood. Splitting the
+integral at the shorter time gives, whenever $T\le T_*$,
+\begin{equation}\label{eq:tubeerror}
+ |J-J_0|\le T_*\omega_{\mathcal H}(\eta)+\sup|\mathcal H|\,|T-\bar T|+rT_*N_* .
+\end{equation}
+The first two terms tend uniformly to zero. By \eqref{eq:uniform}
+we may choose a common $\jl>\Bh-\vl L$ and a finite $\jh$.
+Theorem~\ref{thm:switch} applies, and $q_-$ is unchanged.
+\end{proof}
+
+At a specified nonzero rate, \eqref{eq:tubeerror} also gives a
+finite test if bounds on the state and time errors are available.
+For the oscillator we enclose the integral of $\mathcal H$ on the entire
+family of active turns directly. This avoids using a worst-case
+Lipschitz constant over a long oscillation.
+
+\subsection{A sharp loss of robustness as the drift decreases}
+The minimum rate matters in Theorem~\ref{thm:open}. In the following
+example a perturbation of the fast equation can remove the change
+of outcome while leaving the switching rate fixed.
+
+Let $\theta\in\RR/\mathbb Z$, and let $a(\theta)$ be smooth,
+nonnegative, supported in $(0,1/2)$ and of integral one over a
+turn. For $0<\lambda\le10^{-4}$ and $0\le u\le7/6$ consider
+\begin{equation}\label{eq:cylinder}
+ \dot\theta=1,\qquad \dot x=a(\theta)(x^2+y+\delta),\qquad
+ \dot y=\eps(u)=\frac{\lambda}{2-u},\qquad |\delta|\le .6\lambda .
+\end{equation}
+For each $\lambda$ use the same release
+$(1/2,-.1+\lambda/2,-\lambda)$ for all $u,\delta$.
+Test $Q=x+.1+y\ge0$ at $\theta=0$ and exit at $x\ge.1$.
+The fold coordinate is $D=y+\delta$. Over a frozen turn the
+radial dynamics are the time-one map of $\dd x/\dd t=x^2+D$.
+Take $K=[-.12,.11]$, $c_\pm=\pm.03$ and $|D|\le.0002$.
+The time-one solution exists on $K$ since $|x|$ cannot reach
+$.14$ in that time. Its first variations in the initial state
+and in $D$ are positive at time one. Its second variation in
+the initial state is positive as well, by variation of constants
+with forcing twice the square of the first variation. The sign
+of the increment is that of $x^2+D$ at the initial point.
+Thus Definition~\ref{def:strip} holds with $k=0$.
+
+At the first crossing $x$ has not changed. The next crossing
+occurs one unit of time later. Hence
+\begin{equation}\label{eq:exact}
+ q_-=\frac{\lambda}{2}\left(\frac{1}{2-u}-1\right),\quad
+ d_-=\tfrac12-(1-\delta/\lambda)(2-u),\quad J=1 .
+\end{equation}
+Both crossing states have $-.101<x<-.08$.
+Indeed $|y+\delta|\le1.6\cdot10^{-4}$ through the second crossing.
+Until a first contact with $x=-.08$, the radial gain during the
+turn is at most $.0102$, excluding contact, and at least $.0062$
+over the full turn. Thus $q_+>0$ and both candidates lie in
+$\mathcal E$. For $D\le0$ the attracting or fold cycle has
+$x=-\sqrt{-D}$.
+
+First entry advances at $u=1$ for every $\delta$. With $\delta=0$ the
+test \eqref{eq:margins} applies with $B=3/2$, $V=1$, $L=3/4$ and
+$U=7/6$. Here $J_0=\bar T=N_*=1$, and the radial gain on
+the frozen turn also exceeds $.0062$. Thus the compact closure
+of the earlier inputs as $\lambda\to0$ satisfies the frozen
+conditions of Theorem~\ref{thm:uniform}. Taking $L$ sufficiently
+close to 1 from below and $T_*$ sufficiently close to 1 from
+above allows any fixed $r<1/2$ for changes of the slow feedback
+vanishing through the first crossing.
+
+For changes in the fast equation, $d_-$ and $d_+$ increase
+strictly with $u$. By \eqref{eq:exact},
+$d_-(1)=-1/2+\delta/\lambda$ and $d_+(1)=1/2+\delta/\lambda$.
+Thus the exact condition for a strict switch is
+\begin{equation}\label{eq:sharp}
+                       -\lambda/2<\delta<\lambda/2 .
+\end{equation}
+At $\delta=-\lambda/2$ the later load reaches the fold just when
+that return ceases to be selected. There is no interval of escape
+immediately before the change. At $\delta=\lambda/2$ the earlier
+load is on the fold at equality and is positive immediately
+afterwards. Beyond either boundary the two candidate loads have the
+same sign near $u=1$. In Figure~\ref{fig:limit}(a) the solid
+segments give the selected displacement. The dashed boundaries
+in panel (b) are excluded by \eqref{eq:sharp}.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{figures/limit.pdf}
+ \caption{Exact displacements and outcomes on either side of
+ $u=1$ in \eqref{eq:cylinder}.}
+ \label{fig:limit}
+\end{figure}
+
+The perturbation of the vector field in \eqref{eq:cylinder} is
+$\delta a(\theta)$ in the radial component. Its $C^2$ norm is
+$|\delta|\norm a_{C^2}$. Choosing $\delta=.51\lambda$ removes
+the strict switch with a perturbation tending to zero and without
+changing $q_-$ at all. The relevant tolerance for a displacement
+of the fold is on the scale of the load gained in one turn.

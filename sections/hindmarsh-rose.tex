@@ -1,0 +1,139 @@
+\section{Which voltage peak determines the frozen outcome?}\label{sec:example}
+
+In the example of \eqref{eq:cylinder} the load increases throughout
+each turn. In the Hindmarsh--Rose model the load decreases at
+\emph{both} candidate peaks. Its net increase between them is still
+large enough to change the outcome. We use a single initial state
+and vary only the rate in the recovery equation.
+
+\subsection{Equations and choice of peak}
+We take the modification of the Hindmarsh--Rose neuron
+\cite{HR,T} studied in \cite[eqs.~(4)--(5), Fig.~4]{Burke}.
+Write $X,Y$ for the fast variables, with $X$ the voltage, and
+$b=-z$ for the negative of the recovery variable in that paper.
+This sign choice orients the load as in \eqref{eq:distance}.
+In the notation of \cite{Burke}, take $s=-1.95$, $b_1=-.162$,
+$a=.5$, $a_1=-.1$, $\varphi=1$ and $k=.2$. The coefficient
+of $-z$ in the voltage equation is $10$. Thus
+\begin{equation}\label{eq:hr}
+\begin{aligned}
+ \dot X&=.975X^2(2-X)-Y+10b,\\
+ \dot Y&=X^2-Y,\\
+ \dot b&=\eps\,g(X,b),\qquad g(X,b)=.162-.195X-.2b.
+\end{aligned}
+\end{equation}
+The rate in \cite[Fig.~4]{Burke} is $10^{-5}$. We vary it using
+$E=10^6\eps$ and prescribe the following release
+\begin{equation}\label{eq:hrdata}
+ \begin{gathered}
+ 9.5\le E\le10.2,\qquad u=E-9.5,\\
+ X_0=1.2956341805349536,\quad Y_0=1.173427335243638,\quad
+ b_0=.0020590931030609115 .
+ \end{gathered}
+\end{equation}
+The release is fixed independently of $E$. In particular
+$-5\cdot10^{-11}<\dot X(0)<-4.9\cdot10^{-11}$.
+
+Following \cite[\S3.2]{Burke}, take the section of voltage extrema.
+We use its part $S=-\dot X=0$, $\dot S>0$, corresponding to
+maxima.
+Denote successive positive-time maxima by $(X_n,b_n)$, suppressing
+$Y_n$ since $S=0$ determines it. At the first peak with
+\begin{equation}\label{eq:hrgate}
+                X_n\le G,\qquad G=1.295492756559226 ,
+\end{equation}
+hold $b=b_n$ fixed in a copy. The copy starts with the actual
+$(X_n,Y_n)$. Exit is the first subsequent maximum with
+$X\le1.2855$. We may take $1.28<X<1.30$ and $.002<b<.0021$
+as the section patch for entry and for the returns up to exit.
+All peaks concerned are interior to it. We call the equilibrium
+of the frozen equations with $.99<X<1$ the resting state.
+Its existence and stability are verified in Section~\ref{sec:peaks}.
+
+\subsection{The two ends of the escape interval}
+As $E$ increases, the load at peak~13 reaches the fold while
+peak~12 still fails \eqref{eq:hrgate}. At a higher rate peak~12
+qualifies and the load chosen for freezing drops. The following
+result gives both rates and the fate at equality.
+
+\begin{theorem}\label{thm:hr}
+For \eqref{eq:hr}--\eqref{eq:hrgate} there are unique transition
+values $E_{\rm f}$ and $E_{\rm s}$ satisfying
+\begin{equation}\label{eq:hrbrackets}
+       9.6666<E_{\rm f}<9.6667,\qquad
+       9.9871<E_{\rm s}<9.9872 .
+\end{equation}
+The first qualifying peak and the fate of the frozen copy are
+\[
+\begin{array}{ccl}
+\toprule
+ E&\text{peak}&\text{outcome}\\
+\midrule
+ {[9.5,E_{\rm f})}       &13&\text{attracting cycle}\\
+ E_{\rm f}             &13&\text{cycle at the fold}\\
+ (E_{\rm f},E_{\rm s}) &13&\text{exit followed by convergence to rest}\\
+ {[E_{\rm s},10.2]}      &12&\text{attracting cycle}\\
+\bottomrule
+\end{array}
+\]
+At $E_{\rm s}$ the load at entry drops by an amount in
+$(3.87,3.89)\cdot10^{-7}$. Throughout $9.8\le E\le10.2$, a copy
+made at peak~12 converges to the attracting cycle, and a copy
+made at peak~13 exits and tends to rest.
+\end{theorem}
+
+For instance, at $E=9.8$ the selected recovery variable satisfies
+$-.002064162078<z_{13}<-.002064162077$. At $E=10.2$ it satisfies
+$-.002063973040<z_{12}<-.002063973039$. The selection changes
+even though the loads $b_{12}$ and $b_{13}$ both increase with $E$.
+Figure~\ref{fig:peaks} separates the threshold test from the
+comparison with the fold. In panel (a) nonnegative values
+select peak~12 and negative values select peak~13. In panel (b)
+the dot marks the continuous crossing and the arrow indicates the
+direction of the jump between the two branches.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{figures/peaks.pdf}
+ \caption{Bounds for peak selection and the two normalized loads
+ in \eqref{eq:hr}. The darker bands in (b) indicate the selected
+ peak. The vertical lines mark the brackets in \eqref{eq:hrbrackets}.}
+ \label{fig:peaks}
+\end{figure}
+
+\subsection{Simultaneous changes in the threshold and feedback}
+We allow the detector to move and change the slow feedback on the
+last turn. More precisely, replace $G$ by $G+\tau$ and
+$\dot b$ by $\eps(g+R)$, where
+\begin{equation}\label{eq:extra}
+ \begin{gathered}
+ |\tau|\le 2.5\cdot10^{-7},\qquad
+ R=R(X,Y,b,E)\in C^2,\qquad \norm R_\infty\le3\cdot10^{-4},\\
+ R=0\quad\text{for } b\le .00206485 .
+ \end{gathered}
+\end{equation}
+The support condition leaves the approach through peak~12
+unchanged. For every $9.8\le E\le10.2$ the trajectory then
+visits the region where $R$ may act. The bound on $R$ is
+independent of its derivatives.
+
+\begin{corollary}\label{cor:hr}
+For every pair $(\tau,R)$ in \eqref{eq:extra} there is a unique
+$E_{\rm s}(\tau)\in(9.8,10.2)$, independent of $R$, at which first
+entry advances from peak~13 to peak~12. On $[9.8,E_{\rm s}(\tau))$
+the copy exits and converges to rest. On $[E_{\rm s}(\tau),10.2]$
+it converges to the attracting cycle. The switching rate decreases
+strictly with $\tau$ and
+\[
+             |E_{\rm s}(\tau)-E_{\rm s}|<.179 .
+\]
+For each such pair the switch between local exit and attracting
+capture persists under all sufficiently small joint perturbations
+of the kind in Theorem~\ref{thm:open}.
+\end{corollary}
+
+The proof uses the same frozen return for both statements because
+$R$ acts only on the slow equation. We first treat that return
+on an entire strip, then follow the moving system to peaks~12
+and~13. The location of the inlet can therefore be checked
+independently of which peak qualifies first.

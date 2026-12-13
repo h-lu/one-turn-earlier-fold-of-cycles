@@ -1,0 +1,232 @@
+\section{The first qualifying peak and the drift over one turn}\label{sec:rates}
+
+To apply Theorem~\ref{thm:switch}, we follow the approaching
+trajectory through both candidate peaks for every rate. The
+calculation up to peak~12 gives the threshold test and the variation
+of the normalized load. We need one further turn to measure the
+drift missed by freezing at peak~12.
+
+\subsection{Counting peaks from the release}
+In the moving system take $h=.8$ in \eqref{eq:angle} and put
+\begin{equation}\label{eq:wh}
+ w=\frac{b-b_0}{\eps},\qquad
+ C_0=10^6(b_F-b_0),\qquad
+ w_n=\frac{b_n-b_0}{\eps},\qquad q_n=G-X_n .
+\end{equation}
+We first use $R=0$. The angular equations are \eqref{eq:angle}
+with $C$ from \eqref{eq:speed} and
+\begin{equation}\label{eq:wode}
+   \frac{\dd w}{\dd \theta}=\frac{r\,g(.8+ar,b_0+\eps w)}{\Delta}.
+\end{equation}
+The starting values are
+\[
+  r_0=X_0-.8-W_0,\qquad \theta_0=-W_0/r_0,\qquad w_0=0,
+  \qquad W_0=\dot X(0)<0.
+\]
+In particular $10^{-10}<\theta_0<1.01\cdot10^{-10}$. On the whole
+interval $9.5\le E\le10.2$ the calculation in
+Appendix~\ref{app:checks} gives
+\begin{equation}\label{eq:hranglebound}
+       .25<r<.74,\qquad .10<\Delta<.53
+                     \qquad(\theta_0\le \theta\le52).
+\end{equation}
+Thus the $n$th peak, at time $t_n$, occurs at $\theta=4n$, $1\le n\le13$.
+Differentiating there at fixed $\theta$ already accounts for the
+dependence of the physical peak time on $E$.
+
+Through $\theta=48$ we have $-.11<w<.562$. Consequently
+\[
+        b\le b_0+10.2\cdot10^{-6}\cdot .562 < .00206485 .
+\]
+By uniqueness the same trajectory through peak~12 is obtained
+for every $R$ in \eqref{eq:extra}. The bounds from the approach,
+with primes denoting differentiation in $E$ or equivalently $u$,
+are
+\begin{equation}\label{eq:hrin}
+ \begin{aligned}
+ 1.295536&<X_n<1.29570 &&(1\le n\le11),\\
+ 1.295492&<X_{12}<1.295494, & 1.4\cdot10^{-6}&<q_{12}'<1.7\cdot10^{-6},\\
+ .47832&<w_{12}<.47843, & .000143&<w_{12}'<.000151 .
+ \end{aligned}
+\end{equation}
+The bounds on $X_1,\ldots,X_{11}$ in \eqref{eq:hrin} exclude
+every earlier peak even with the largest allowed threshold. The gate at peak~12 is $q_{12}+\tau\ge0$.
+The following sharper bounds at fixed rates locate its zero.
+\begin{equation}\label{eq:hrgatevalues}
+ \begin{array}{rcccc}
+ \toprule
+ E &9.8 & 9.9871 & 9.9872 &10.2\\
+ \midrule
+ 10^6 q_{12} &(-.292,-.291)&(-.00012,-.00010)&(.00004,.00006)&(.333,.334)\\
+ \bottomrule
+ \end{array}
+\end{equation}
+In particular the signs at $9.8$ and $10.2$ persist for
+$|\tau|\le2.5\cdot10^{-7}$.
+
+\subsection{The normalized load at peak 12}
+Here $d_-=w_{12}-C_0/E$. By \eqref{eq:foldhr} and the calculation
+at $E=9.5$ we have
+\[
+ 4.9998817<C_0<4.9998822,\qquad
+ .47832209<w_{12}(9.5)<.47832210 .
+\]
+The data for the first identity in \eqref{eq:two} therefore satisfy
+\begin{equation}\label{eq:hrBV}
+ \begin{aligned}
+ .0479&<B=C_0/9.5-w_{12}(9.5)<.048,\\
+ .048&<V=C_0/E^2+w_{12}'<.056 .
+ \end{aligned}
+\end{equation}
+The term $C_0/E^2$ comes from the rate in the normalization.
+It is much larger than the derivative of $w_{12}$.
+
+\subsection{The turn that separates the two choices}
+Use superscript $0$ for quantities computed with $R=0$.
+With the recovery equation active the drift is
+\begin{equation}\label{eq:hrJ}
+ J^0=\int_{t_{12}}^{t_{13}^0}g(X(t),b(t))\,\dd t
+     =w_{13}^0-w_{12}.
+\end{equation}
+The integral follows the moving trajectory. On $48\le \theta\le52$
+the bounds are
+\begin{equation}\label{eq:hrturn}
+ \begin{aligned}
+ 1.295442&<X_{13}^0<1.295447, & 46\cdot10^{-6}&<q_{13}^0<51\cdot10^{-6},\\
+ .51721&<w_{13}^0<.51728, & .000081&<(w_{13}^0)'<.000092,\\
+ .03884&<J^0<.03890, & 8.279&<t_{13}^0-t_{12}<8.282 .
+ \end{aligned}
+\end{equation}
+Throughout this turn $.36<w^0<.61$, so $.002<b<.0021$.
+At either peak $X>1.293$, hence $g<-.09$. On the part of the
+turn where $X\le .8$ we have $g>0$. By the time the voltage rises
+through $.8$ at $\theta=51$, we have $w^0(51)>.6004$.
+The gain before this passage more than compensates for the
+subsequent net decrease.
+
+For $R$ in \eqref{eq:extra} we compare the two trajectories at
+equal $\theta$. The angular bounds \eqref{eq:hranglebound} hold on
+this turn as well. The comparison in Appendix~\ref{app:feedback}
+gives
+\begin{equation}\label{eq:hrerr}
+ \begin{gathered}
+ |w-w^0|<.0053\quad(48\le \theta\le52),\\
+ |X_{13}-X_{13}^0|<1.2\cdot10^{-6},\qquad
+ |w_{13}-w_{13}^0|<.0027 .
+ \end{gathered}
+\end{equation}
+Hence, for $E\ge9.8$, the actual load at $\theta=51$ exceeds
+$b_0+9.8\cdot10^{-6}(.6004-.0053)>.00206485$. Thus the support
+restriction allows the feedback to act on this turn, even though
+it did not act during the approach. From
+\eqref{eq:hrturn}--\eqref{eq:hrerr}, for the full range of rates,
+\begin{equation}\label{eq:hrplus}
+        q_{13}+\tau>44\cdot10^{-6},\qquad
+                 .036<J=w_{13}-w_{12}<.042 .
+\end{equation}
+
+\subsection{Application of the switch criterion}
+The drift and threshold bounds can now be combined. We use
+$\eps=10^{-6}(9.5+u)$, with $L=.3$ and $U=.7$ in
+Theorem~\ref{thm:switch}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hr} and Corollary~\ref{cor:hr}]
+We check admissibility for both candidates, apply the strict
+margins, and then locate the continuous crossing for $R=0$.
+
+\noindent\textbf{Step 1. Both peaks lie in the inlet.}
+By \eqref{eq:hrin}, \eqref{eq:hrturn} and \eqref{eq:hrerr},
+\[
+        1.293<X_{12},X_{13}<1.296,\qquad
+        .47832<w_{12},w_{13}<.51728+.0027 .
+\]
+Thus $-.006<x_{12},x_{13}<-.003$. Substituting
+$b_n=b_0+10^{-6}Ew_n$ gives $|b_n-b_F|<4.6\cdot10^{-7}<d_0$
+for $n=12,13$ by \eqref{eq:foldhr}. Both loads therefore lie in the domain of the strip test.
+
+\noindent\textbf{Step 2. Entry advances and escape ends.}
+The gate conditions \eqref{eq:gate} follow from
+\eqref{eq:hrin}, \eqref{eq:hrgatevalues} and \eqref{eq:hrplus}.
+By \eqref{eq:hrBV} and \eqref{eq:hrplus},
+\begin{equation}\label{eq:hrmargins}
+ \delta_- =.0479-.056\cdot .7=.0087,\qquad
+ \delta_+ =.036+.048\cdot .3-.048=.0024 .
+\end{equation}
+Therefore Theorem~\ref{thm:switch} gives
+\[
+        (b_{12}-b_F)/\eps\le-.0087,\qquad
+        (b_{13}-b_F)/\eps\ge .0024
+                 \qquad(9.8\le E\le10.2).
+\]
+Proposition~\ref{prop:fate} applies to either choice. Exit implies
+convergence to rest by \eqref{eq:resthr}.
+The unique switch is at $E_{\rm s}(\tau)=q_{12}^{-1}(-\tau)$,
+with the bound $|\tau|/(1.4\cdot10^{-6})<.179$ on its motion.
+For $\tau=0$ the middle columns of \eqref{eq:hrgatevalues}
+give the bracket for $E_{\rm s}$. At $R=0$ the drop there is
+$10^{-6}E_{\rm s}J^0(E_{\rm s})$, which gives the stated bounds
+by \eqref{eq:hrturn}.
+
+\noindent\textbf{Step 3. The other end of the interval.}
+For $R=0$, \eqref{eq:hrBV} and \eqref{eq:hrturn} yield
+$B>\jh=.042$ and
+\[
+      V+(J^0)'=C_0/E^2+(w_{13}^0)'>0 .
+\]
+By Theorem~\ref{thm:switch} the zero of $d_+$ in
+$9.5<E<9.8$ exists and is unique.
+For its location the enclosures at two fixed inputs are
+\[
+ \begin{aligned}
+ .002064092965&<b_{13}^0(9.6666)<.002064092966,\\
+ .002064093017&<b_{13}^0(9.6667)<.002064093018.
+ \end{aligned}
+\]
+They bracket $b_F$ by \eqref{eq:foldhr}. This proves the
+remaining assertions of Theorem~\ref{thm:hr}.
+
+Finally, positivity of the angular speeds in
+\eqref{eq:scaledode} and \eqref{eq:hranglebound} excludes intervening
+returns, and all earlier peaks miss the qualifying set strictly.
+The peaks lie in the interior of the patch, the minima have the
+opposite orientation, and the release has $W_0<0$. These
+separations are uniform by compactness. The bounded arcs lie
+inside compact flow domains after a small enlargement.
+Theorem~\ref{thm:open} now gives the last assertion of
+Corollary~\ref{cor:hr}.
+\end{proof}
+
+For the unmodified system, $b_n'=10^{-6}(w_n+Ew_n')>0$ for
+both candidates by \eqref{eq:hrin} and \eqref{eq:hrturn}.
+The downward jump of the selected load is entirely due to the
+change of peak.
+
+\subsection{Freezing at either peak at the switching rate}
+The two outcomes can be seen on a single trajectory.
+At $E=E_{\rm s}$ the copy made at peak~12 has $X_{12}=G$.
+Continue the original trajectory and make another copy at peak~13.
+Figure~\ref{fig:contrast}(a) gives the displacement from the fold
+during the intervening turn. The shaded region is where the
+additional feedback in \eqref{eq:extra} could act. The plot uses
+$R=0$.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{figures/contrast.pdf}
+ \caption{One active turn at the switch and the frozen
+ displacements for its two endpoints. The short bars on the
+ zero line in (b) bracket the two cycles at peak~12.}
+ \label{fig:contrast}
+\end{figure}
+
+In Figure~\ref{fig:contrast}(b) both initial points have $x<-.005$
+and lie to the left of the displayed range. At the earlier load
+the two zeros of $F(\cdot,b_{12})$ lie in
+\[
+                    (-.0008,-.0006),\qquad (.0018,.002).
+\]
+The cycle at the smaller zero attracts the copy. At the later load the displacement
+is positive everywhere on the strip. Both calculations enclose
+the entire bracket for $E_{\rm s}$ in \eqref{eq:hrbrackets}.
+Thus the comparison is between two possible interventions at
+one rate, and the first-entry rule selects peak~12 at equality.
