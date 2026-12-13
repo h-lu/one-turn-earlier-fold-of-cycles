@@ -2,7 +2,9 @@
 
 **Haibo Lu · Shanghai Institute of Technology · December 14, 2026**
 
-[Read the paper](paper.pdf) · [Reproduce the results](REPRODUCE.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25161851.svg)](https://doi.org/10.5281/zenodo.25161851)
+
+[Read the paper](paper.pdf) · [Reproduce the results](REPRODUCE.md) · [Zenodo archive](https://doi.org/10.5281/zenodo.25161851)
 
 ## What the paper explains
 
@@ -18,4 +20,4 @@ The repository contains the A4 paper, LaTeX source, figures, interval-verificati
 
 ## Citation
 
-Haibo Lu (2026), *When entering one turn earlier changes escape into capture at a fold of cycles*, preprint.
+Lu, H. (2026). *When entering one turn earlier changes escape into capture at a fold of cycles* (Version 1.0.0). Zenodo. [10.5281/zenodo.25161851](https://doi.org/10.5281/zenodo.25161851).
